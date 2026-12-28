@@ -1,0 +1,30 @@
+seite_zeigen:
+  fields:
+    seite:
+      required: true
+      example: willkommen
+      selector: {text: {}}
+    dauer: &dauer
+      default: 20
+      selector: {number: {min: 1, max: 600, unit_of_measurement: s, mode: box}}
+    vorrang: &vorrang
+      default: 50
+      selector: {number: {min: 0, max: 100, mode: slider}}
+bild_zeigen:
+  fields:
+    komponenten:
+      required: true
+      example: '[{"type": "text", "position": [32, 28], "content": "Hallo", "font": "tiny5", "align": "center", "color": [255, 255, 255]}]'
+      selector: {object: {}}
+    dauer: *dauer
+    vorrang: *vorrang
+summer:
+  fields:
+    an: &ms
+      default: 500
+      selector: {number: {min: 0, max: 5000, unit_of_measurement: ms, mode: box}}
+    aus: *ms
+    gesamt:
+      default: 3000
+      selector: {number: {min: 0, max: 60000, unit_of_measurement: ms, mode: box}}
+naechste_seite:

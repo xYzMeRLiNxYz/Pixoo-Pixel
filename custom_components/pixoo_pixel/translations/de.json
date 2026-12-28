@@ -1,0 +1,145 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pixoo 64",
+        "description": "Gib die IP-Adresse deines Pixoo ein. Der Rundlauf ist danach erst mal aus, du schaltest ihn selbst ein.",
+        "data": {
+          "host": "IP-Adresse"
+        }
+      },
+      "reconfigure": {
+        "title": "Pixoo 64",
+        "description": "Gib die IP-Adresse deines Pixoo ein. Der Rundlauf ist danach erst mal aus, du schaltest ihn selbst ein.",
+        "data": {
+          "host": "IP-Adresse"
+        }
+      }
+    },
+    "error": {
+      "keine_ip": "Bitte eine IP-Adresse eingeben, zum Beispiel 192.168.1.50",
+      "cannot_connect": "Unter dieser Adresse antwortet kein Pixoo"
+    },
+    "abort": {
+      "reconfigure_successful": "Adresse geändert"
+    }
+  },
+  "options": {
+    "abort": {
+      "nicht_geladen": "Die Integration ist gerade nicht geladen"
+    },
+    "step": {
+      "init": {
+        "title": "Seiten einstellen",
+        "menu_options": {
+          "verschieben": "Seite verschieben",
+          "dauer": "Dauer ändern",
+          "zuruecksetzen": "Zurücksetzen"
+        }
+      },
+      "verschieben": {
+        "title": "Seite verschieben",
+        "data": {
+          "seite": "Seite",
+          "platz": "Neuer Platz"
+        }
+      },
+      "dauer": {
+        "title": "Dauer ändern",
+        "data": {
+          "seite": "Seite",
+          "sekunden": "Sekunden"
+        }
+      },
+      "zuruecksetzen": {
+        "title": "Zurücksetzen",
+        "description": "Reihenfolge und Dauer aller Seiten auf den Anfang zurücksetzen?"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "weiter": {
+        "name": "Nächste Seite"
+      }
+    },
+    "light": {
+      "display": {
+        "name": "Display"
+      }
+    },
+    "sensor": {
+      "seite": {
+        "name": "Seite"
+      }
+    },
+    "switch": {
+      "rundlauf": {
+        "name": "Rundlauf"
+      },
+      "seite": {
+        "name": "Seite {seite}"
+      }
+    }
+  },
+  "services": {
+    "seite_zeigen": {
+      "name": "Seite zeigen",
+      "description": "Blendet eine Seite aus pixoo.jinja ein, danach läuft der Rundlauf weiter.",
+      "fields": {
+        "seite": {
+          "name": "Seite",
+          "description": "Kurzname, zum Beispiel willkommen"
+        },
+        "dauer": {
+          "name": "Dauer",
+          "description": "Wie lange es stehen bleibt"
+        },
+        "vorrang": {
+          "name": "Vorrang",
+          "description": "Höher gewinnt. Weniger Wichtiges wartet bis zu 2 Minuten."
+        }
+      }
+    },
+    "bild_zeigen": {
+      "name": "Bild zeigen",
+      "description": "Blendet ein selbst zusammengestelltes Bild ein.",
+      "fields": {
+        "komponenten": {
+          "name": "Komponenten",
+          "description": "Liste aus rectangle, text und image"
+        },
+        "dauer": {
+          "name": "Dauer",
+          "description": "Wie lange es stehen bleibt"
+        },
+        "vorrang": {
+          "name": "Vorrang",
+          "description": "Höher gewinnt. Weniger Wichtiges wartet bis zu 2 Minuten."
+        }
+      }
+    },
+    "summer": {
+      "name": "Summer",
+      "description": "Lässt das Pixoo piepsen.",
+      "fields": {
+        "an": {
+          "name": "An",
+          "description": "Wie lange ein Ton dauert"
+        },
+        "aus": {
+          "name": "Aus",
+          "description": "Pause zwischen den Tönen"
+        },
+        "gesamt": {
+          "name": "Gesamt",
+          "description": "Wie lange insgesamt"
+        }
+      }
+    },
+    "naechste_seite": {
+      "name": "Nächste Seite",
+      "description": "Springt sofort zur nächsten Seite."
+    }
+  }
+}

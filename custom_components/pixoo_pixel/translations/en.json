@@ -1,0 +1,145 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pixoo 64",
+        "description": "Enter the IP address of your Pixoo. The page rotation starts switched off, you turn it on yourself.",
+        "data": {
+          "host": "IP address"
+        }
+      },
+      "reconfigure": {
+        "title": "Pixoo 64",
+        "description": "Enter the IP address of your Pixoo. The page rotation starts switched off, you turn it on yourself.",
+        "data": {
+          "host": "IP address"
+        }
+      }
+    },
+    "error": {
+      "keine_ip": "Please enter an IP address, for example 192.168.1.50",
+      "cannot_connect": "No Pixoo answers at this address"
+    },
+    "abort": {
+      "reconfigure_successful": "Address changed"
+    }
+  },
+  "options": {
+    "abort": {
+      "nicht_geladen": "The integration is not loaded right now"
+    },
+    "step": {
+      "init": {
+        "title": "Page settings",
+        "menu_options": {
+          "verschieben": "Move a page",
+          "dauer": "Change duration",
+          "zuruecksetzen": "Reset"
+        }
+      },
+      "verschieben": {
+        "title": "Move a page",
+        "data": {
+          "seite": "Page",
+          "platz": "New position"
+        }
+      },
+      "dauer": {
+        "title": "Change duration",
+        "data": {
+          "seite": "Page",
+          "sekunden": "Seconds"
+        }
+      },
+      "zuruecksetzen": {
+        "title": "Reset",
+        "description": "Reset order and duration of all pages?"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "weiter": {
+        "name": "Next page"
+      }
+    },
+    "light": {
+      "display": {
+        "name": "Display"
+      }
+    },
+    "sensor": {
+      "seite": {
+        "name": "Page"
+      }
+    },
+    "switch": {
+      "rundlauf": {
+        "name": "Rotation"
+      },
+      "seite": {
+        "name": "Page {seite}"
+      }
+    }
+  },
+  "services": {
+    "seite_zeigen": {
+      "name": "Show page",
+      "description": "Shows a page from pixoo.jinja, then the rotation continues.",
+      "fields": {
+        "seite": {
+          "name": "Page",
+          "description": "Short name, for example willkommen"
+        },
+        "dauer": {
+          "name": "Duration",
+          "description": "How long it stays"
+        },
+        "vorrang": {
+          "name": "Priority",
+          "description": "Higher wins. Less important ones wait up to 2 minutes."
+        }
+      }
+    },
+    "bild_zeigen": {
+      "name": "Show picture",
+      "description": "Shows a picture you put together yourself.",
+      "fields": {
+        "komponenten": {
+          "name": "Components",
+          "description": "List of rectangle, text and image"
+        },
+        "dauer": {
+          "name": "Duration",
+          "description": "How long it stays"
+        },
+        "vorrang": {
+          "name": "Priority",
+          "description": "Higher wins. Less important ones wait up to 2 minutes."
+        }
+      }
+    },
+    "summer": {
+      "name": "Buzzer",
+      "description": "Makes the Pixoo beep.",
+      "fields": {
+        "an": {
+          "name": "On",
+          "description": "Length of one tone"
+        },
+        "aus": {
+          "name": "Off",
+          "description": "Pause between tones"
+        },
+        "gesamt": {
+          "name": "Total",
+          "description": "Total length"
+        }
+      }
+    },
+    "naechste_seite": {
+      "name": "Next page",
+      "description": "Jumps to the next page right away."
+    }
+  }
+}

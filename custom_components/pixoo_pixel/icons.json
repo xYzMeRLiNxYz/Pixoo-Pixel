@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "button": {"weiter": {"default": "mdi:skip-next"}},
+    "light": {"display": {"default": "mdi:television-ambient-light"}},
+    "sensor": {"seite": {"default": "mdi:image-frame"}},
+    "switch": {"rundlauf": {"default": "mdi:rotate-right"}, "seite": {"default": "mdi:image-check", "state": {"off": "mdi:image-off"}}}
+  },
+  "services": {
+    "bild_zeigen": {"service": "mdi:image-plus"}, "naechste_seite": {"service": "mdi:skip-next"},
+    "seite_zeigen": {"service": "mdi:image-frame"}, "summer": {"service": "mdi:bullhorn"}
+  }
+}

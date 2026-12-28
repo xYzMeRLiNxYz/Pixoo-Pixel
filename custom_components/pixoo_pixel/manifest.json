@@ -1,0 +1,21 @@
+{
+  "domain": "pixoo_pixel",
+  "name": "Pixoo Pixel",
+  "codeowners": [
+    "@xYzMeRLiNxYz"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/xYzMeRLiNxYz/Pixoo-Pixel",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/xYzMeRLiNxYz/Pixoo-Pixel/issues",
+  "loggers": [
+    "custom_components.pixoo_pixel"
+  ],
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.1.1"
+}
