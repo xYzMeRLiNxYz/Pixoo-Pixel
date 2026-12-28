@@ -41,5 +41,8 @@ Im Marketplace aktualisieren, Home Assistant neu starten. Einstellungen bleiben.
 ## Herkunft
 Bitmap-Schriften und BDF-Leser stammen aus divoom_pixoo von gickowtf (MIT). Pixelify Sans und Tiny5 stehen unter der SIL Open Font License. Texte in `schrift/lizenzen`.
 
+## Fehlersuche
+Bei der Integration unter ⋮ „Diagnose herunterladen“. Drin steht für jede Seite, ob sie an ist und ob ihre Vorlage einen Fehler hat. IP-Adresse und Inhalte fehlen absichtlich.
+
 ## Lizenz
 MIT, siehe `LICENSE`. Für die Schriften und den BDF-Leser gelten die Lizenzen unter „Herkunft“.

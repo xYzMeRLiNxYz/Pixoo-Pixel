@@ -103,6 +103,7 @@ class Regie:
         self._auffrischen = False
         self._zuletzt: Any = None
         self._gewarnt: set[str] = set()
+        self.fehler: dict[str, str] = {}
         self._laden = asyncio.Lock()
         self._piept_bis = 0.0
         self._suche = False
@@ -455,6 +456,7 @@ class Regie:
         return Template(f"{{% from '{VORLAGE}' import {was} %}}{{{{ {was}('{seite}') }}}}", self.hass)
 
     def _warnen(self, seite: str, text: str) -> None:
+        self.fehler[seite] = text[:300]
         if seite not in self._gewarnt:
             self._gewarnt.add(seite)
             _LOGGER.warning("Seite %s: %s", seite, text)
@@ -476,7 +478,24 @@ class Regie:
             self._warnen(seite, str(err)[:300])
             return None
         self._gewarnt.discard(seite)
+        self.fehler.pop(seite, None)
         return liste
+
+    def diagnose(self) -> dict[str, Any]:
+        """Stand für die Fehlersuche. Prüft dabei jede Seite einmal."""
+        seiten = {}
+        for s in self.reihenfolge:
+            an, k = self.ist_an(s), self.komponenten(s)
+            seiten[s] = {
+                "an": an, "abgeschaltet": s in self.abgeschaltet, "dauer": self.dauer(s), "teile": None if k is None else len(k),
+                "fehler": self.fehler.get(s),
+            }
+        e = self._einblendung
+        return {
+            "erreichbar": self.erreichbar, "verpasste_antworten": self.pixoo.verpasst, "schirm_an": self.schirm_an, "helligkeit": self.helligkeit,
+            "abholzeit": self.abholzeit, "rundlauf": self.rundlauf, "seite": self.seite, "quelle": self.quelle, "animiert": self.animiert,
+            "einblendung": e and {"seite": e.seite, "dauer": e.dauer, "vorrang": e.vorrang}, "wartend": len(self._schlange), "seiten": seiten,
+        }
 
     # ---- Ausgabe ------------------------------------------------------------------------------
 
