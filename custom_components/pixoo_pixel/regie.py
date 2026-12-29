@@ -233,6 +233,8 @@ class Regie:
             self._wecker.set()
 
     async def _abfragen(self, _jetzt: datetime | None = None) -> None:
+        if self.hass.is_stopping:
+            return
         try:
             an, hell = await self.pixoo.zustand()
         except PixooFehler as err:

@@ -41,6 +41,10 @@ class Pixoo:
                 except (aiohttp.ClientError, TimeoutError, ValueError) as err:
                     fehler = err
                     continue
+                except RuntimeError as err:  # beim Herunterfahren ist die Verbindung schon zu
+                    if not self._session.closed:
+                        raise
+                    raise PixooFehler("Home Assistant fährt herunter") from err
                 self.verpasst = 0
                 if not isinstance(daten, dict) or daten.get("error_code", 0) != 0:
                     raise PixooFehler(f"{name} abgelehnt: {str(daten)[:100]}")
